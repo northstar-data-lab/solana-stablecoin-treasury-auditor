@@ -1,0 +1,11 @@
+{
+  "mode": "reconcile_wallet",
+  "wallets": [
+    "9ipHpNhrRsoVbHRBKrwXssevUPPgUdpxZ3HXfvrHUaEg"
+  ],
+  "limitPerWallet": 5,
+  "stablecoinsOnly": true,
+  "generateAccountingExports": true,
+  "maxItems": 20,
+  "concurrency": 2
+}

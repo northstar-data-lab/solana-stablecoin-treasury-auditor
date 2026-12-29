@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Solana Stablecoin & Token-2022 Treasury Auditor Output",
+  "description": "Normalized Solana SPL & Token-2022 reconciliation journal entries, wallet balance snapshots, or forensic transaction breakdowns plus run summary diagnostics and optional Key-Value Store accounting exports.",
+  "type": "object",
+  "properties": {
+    "records": {
+      "type": "string",
+      "title": "Extracted Treasury Audit Records (Dataset)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run Summary & Diagnostics (JSON)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

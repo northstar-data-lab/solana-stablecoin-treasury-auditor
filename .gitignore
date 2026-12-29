@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+apify_storage/
+storage/
+.env
+.DS_Store
+_local_out/

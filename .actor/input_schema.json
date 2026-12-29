@@ -1,0 +1,121 @@
+{
+  "title": "Solana Stablecoin & Token-2022 Treasury Auditor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Audit Mode",
+      "type": "string",
+      "description": "Choose which read-only Solana treasury audit mode to run: full wallet reconciliation & journal extraction, live SPL + Token-2022 stablecoin balances, or forensic single/batch transaction inspection.",
+      "enum": [
+        "reconcile_wallet",
+        "stablecoin_balances",
+        "explain_transaction"
+      ],
+      "enumTitles": [
+        "Reconcile Wallet(s) — Ledger Journal, Fee Breakdown & Xero/QuickBooks Exports",
+        "Stablecoin Balances — Live SPL Token & Token-2022 Treasury Snapshot",
+        "Explain Transaction(s) — Forensic Fee, Jito Tip & Token-2022 Breakdown"
+      ],
+      "default": "reconcile_wallet",
+      "editor": "select"
+    },
+    "wallets": {
+      "title": "Solana Public Wallet Addresses (reconcile_wallet / stablecoin_balances)",
+      "type": "array",
+      "description": "One or more base58 Solana public wallet addresses (100% read-only; never enter private keys or seed phrases).",
+      "editor": "stringList",
+      "prefill": [
+        "9ipHpNhrRsoVbHRBKrwXssevUPPgUdpxZ3HXfvrHUaEg"
+      ]
+    },
+    "signatures": {
+      "title": "Solana Transaction Signatures (explain_transaction)",
+      "type": "array",
+      "description": "One or more Solana transaction signatures to forensically decompose into SPL/Token-2022 movements, base vs priority fees, Jito MEV tips, Token-2022 transfer fees, and SPL memos.",
+      "editor": "stringList",
+      "prefill": [
+        "3c4ipD6pTa28pDBKZyt4rWNFAQ4FQ4C75T5ALuTPRHYSvMxsjWHJtXz2yEUkrocDXjsXoy2g9Kn2BkQNTaqXoCPu"
+      ]
+    },
+    "perspectiveWallet": {
+      "title": "Perspective Wallet (Optional, explain_transaction)",
+      "type": "string",
+      "description": "Optional Solana public wallet address to compute signed inflow/outflow deltas from that wallet's perspective. Leave blank to report all non-zero token balance deltas across participants.",
+      "editor": "textfield"
+    },
+    "limitPerWallet": {
+      "title": "Max Recent Signatures per Wallet (reconcile_wallet)",
+      "type": "integer",
+      "description": "Maximum number of most recent finalized signatures to scan per wallet.",
+      "default": 15,
+      "minimum": 1,
+      "maximum": 200,
+      "editor": "number"
+    },
+    "sinceDate": {
+      "title": "Start Date Filter (Optional, YYYY-MM-DD UTC)",
+      "type": "string",
+      "description": "Optional inclusive UTC start date filter (YYYY-MM-DD) for reconciliation journal entries.",
+      "editor": "textfield"
+    },
+    "untilDate": {
+      "title": "End Date Filter (Optional, YYYY-MM-DD UTC)",
+      "type": "string",
+      "description": "Optional inclusive UTC end date filter (YYYY-MM-DD) for reconciliation journal entries.",
+      "editor": "textfield"
+    },
+    "stablecoinsOnly": {
+      "title": "Stablecoins Only (USDC, USDT, USDG, PYUSD, EURC, USDS)",
+      "type": "boolean",
+      "description": "When true, restricts balances and journal entries to the 6 verified SPL + Token-2022 stablecoins (plus failed-tx SOL fee burns). Uncheck to include all arbitrary SPL & Token-2022 tokens.",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "assetSymbols": {
+      "title": "Filter by Asset Symbols (Optional)",
+      "type": "array",
+      "description": "Optional list of uppercase symbols to filter results (e.g., USDC, USDG, PYUSD, USDT, EURC, USDS, SOL). Leave empty to include all matched assets.",
+      "editor": "stringList"
+    },
+    "generateAccountingExports": {
+      "title": "Generate Xero, QuickBooks, Generic CSV & Markdown Exports (reconcile_wallet)",
+      "type": "boolean",
+      "description": "When true in reconcile_wallet mode, writes ready-to-import XERO_CSV, QUICKBOOKS_CSV, LEDGER_CSV, and REPORT_MD files to the default Key-Value Store at no additional PPE cost.",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "rpcUrl": {
+      "title": "Custom Solana JSON-RPC URL (Optional)",
+      "type": "string",
+      "description": "Optional private Solana JSON-RPC endpoint (e.g., Helius, QuickNode, Triton) for high-volume histories. Stored as a secret so embedded API keys never appear in logs. Defaults to public Mainnet RPC with automatic failover.",
+      "isSecret": true,
+      "editor": "textfield"
+    },
+    "maxItems": {
+      "title": "Maximum Records to Return",
+      "type": "integer",
+      "description": "Cap total Dataset records pushed to control Pay-Per-Event spend (0 = no cap).",
+      "default": 50,
+      "minimum": 0,
+      "maximum": 1000,
+      "editor": "number"
+    },
+    "concurrency": {
+      "title": "Max Concurrent RPC Calls",
+      "type": "integer",
+      "description": "Maximum parallel JSON-RPC requests. Keep at 2–3 when using public Solana RPC; raise up to 10 with a dedicated Helius/QuickNode endpoint.",
+      "default": 3,
+      "minimum": 1,
+      "maximum": 10,
+      "editor": "number"
+    },
+    "includeRawTx": {
+      "title": "Include Raw Transaction Metadata (explain_transaction)",
+      "type": "boolean",
+      "description": "If true, attaches compact raw slot/version/compute-unit metadata under `_rawMeta`.",
+      "default": false,
+      "editor": "checkbox"
+    }
+  }
+}

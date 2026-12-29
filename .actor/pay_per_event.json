@@ -1,0 +1,7 @@
+{
+  "record-extracted": {
+    "eventTitle": "Solana Treasury Audit Record Extracted",
+    "eventDescription": "Charged per normalized reconciliation journal entry, wallet stablecoin balance snapshot, or forensic transaction breakdown returned.",
+    "eventPriceUsd": 0.01
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "recordType",
+          "timestampUtc",
+          "wallet",
+          "direction",
+          "asset",
+          "tokenProgram",
+          "amount",
+          "totalSolFee",
+          "solscanUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "recordType": { "label": "Type", "format": "text" },
+          "timestampUtc": { "label": "UTC Time", "format": "text" },
+          "wallet": { "label": "Wallet", "format": "text" },
+          "direction": { "label": "Direction", "format": "text" },
+          "asset": { "label": "Asset", "format": "text" },
+          "tokenProgram": { "label": "Token Program", "format": "text" },
+          "amount": { "label": "Amount / USD Total", "format": "number" },
+          "totalSolFee": { "label": "SOL Fee (Base+Prio+Jito)", "format": "number" },
+          "solscanUrl": { "label": "Solscan", "format": "link" }
+        }
+      }
+    }
+  }
+}
